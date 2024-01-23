@@ -1,1 +1,1 @@
-Welcome to the bebit-tech-android-app-sdk wiki!
+[Installation](https://github.com/beBit-tech/bebit-tech-android-app-sdk/wiki/Installation)
