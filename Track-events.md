@@ -39,20 +39,20 @@ OSGEvent customEvent = OSGEvent.custom("action", "value");
 
 #### Build-in events
 
-| Event Name            | Static function                                                                  |
-| --------------------- | -------------------------------------------------------------------------------- |
-| App Open              | appOpen()                                                                        |
-| App Unsubscribe       | appUnsubscribe()                                                                 |
-| Product Impression    | productImpression(`List<OSGProduct>` products)                                   |
-| Product Click         | productClicked(`List<OSGProduct>` products)                                      |
-| Add to Cart           | addToCart(`List<OSGProduct>` products)                                           |
-| Remove from Cart      | removeFromCart(`List<OSGProduct>` products)                                      |
-| Checkout              | checkout(`List<OSGProduct>` products)                                            |
-| Purchase              | purchase(`String` transactionId, `Integer` revenue, `List<OSGProduct>` products) |
-| Refund                | refund(`String` transactionId, `Integer` revenue, `List<OSGProduct>` products)   |
-| Complete Registration | completeRegistration(`Map<String, Object>` label) `email, regType is accepted`   |
-| Search                | search(`Map<String, Object>` label) `search_string is accepted`                  |
-| Custom Event          | custom(`String` action, @Nullable `String` value)                                |
+| Event Name            | Static function                                                                |Recommended Calling Time |Description|  
+| --------------------- | ------------------------------------------------------------------------------ |------------------------|----------|
+| App Open              | appOpen()                                                                      |When the app is launched|Used for recording the FCM (Firebase Cloud Messaging) token upon app launch. This event is typically triggered every time the app is opened by the user.|
+| App Unsubscribe       | appUnsubscribe()                                                               |At user logout|Unsubscribes the user from push notifications. |
+| Product Impression    | productImpression(`List<OSGProduct>` products)                                   |||
+| Product Click         | productClicked(`List<OSGProduct>` products)                                      |||
+| Add to Cart           | addToCart(`List<OSGProduct>` products)                                           |||
+| Remove from Cart      | removeFromCart(`List<OSGProduct>` products)                                      |||
+| Checkout              | checkout(`List<OSGProduct>` products)                                            |||
+| Purchase              | purchase(`String` transactionId, `Integer` revenue, `List<OSGProduct>` products) |||
+| Refund                | refund(`String` transactionId, `Integer` revenue, `List<OSGProduct>` products)   |||
+| Complete Registration | completeRegistration(`Map<String, Object>` label) `email, regType is accepted`   |||
+| Search                | search(`Map<String, Object>` label) `search_string is accepted`                  |||
+| Custom Event          | custom(`String` action, @Nullable `String` value)                                |||
 
 #### Event Properties
 
