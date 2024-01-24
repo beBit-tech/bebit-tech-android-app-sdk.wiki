@@ -64,7 +64,7 @@ OSGEvent customEvent = OSGEvent.custom("action", "value");
 | bundleVersion         | String           | Bundle Version. If not set, will use default value |
 | appName               | String           | App Name. If not set, will use default value       |
 | source                | String           | Enum `web` or `app`, default is `app`              |
-| location              | String           | The page key where the event is triggered.         |
+| location              | String           | The page key where the event is triggered，If a page view event follows a tracking link event, the location parameter needs to be updated accordingly         |
 | locationTitle         | String           | The page title where the event is triggered.       |
 | products              | List<OSGProduct> | The products related to the event.                 |
 | currencyCode          | String           | The transaction currency code.                     |
