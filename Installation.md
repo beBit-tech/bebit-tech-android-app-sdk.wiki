@@ -1,9 +1,57 @@
 
-
-
 ## Step 1 - Install OmniSegment
 
-> 待研究後補充
+##### Add the OmniSegment library to your project
+
+##### Java Project
+
+In your project's build.gradle file:
+
+```gradle
+allprojects {
+    repositories {
+        // Other repositories
+        maven { url 'https://jitpack.io' }
+    }
+}
+
+dependencies {
+    // Other dependencies
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'com.google.android.gms:play-services-ads-identifier:18.0.1'
+    implementation 'androidx.lifecycle:lifecycle-runtime:2.7.0'
+    implementation 'com.github.beBit-tech:bebit-tech-android-app-sdk:$VERSION@aar'
+}
+```
+
+##### Kotlin Project
+
+In your project's setting.gradle file:
+
+```gradle
+dependencyResolutionManagement {
+    repositories {
+        // Other repositories
+        maven { url = uri("https://jitpack.io") }
+    }
+}
+```
+
+In your app's build.gradle file:
+
+```gradle
+dependencies {
+    // Other dependencies
+    implementation("androidx.appcompat:appcompat:1.6.1")
+    implementation("com.google.android.material:material:1.11.0")
+    implementation("com.google.android.gms:play-services-ads-identifier:18.0.1")
+    implementation("androidx.lifecycle:lifecycle-runtime:2.7.0")
+    implementation("com.github.beBit-tech:bebit-tech-android-app-sdk:$VERSION@aar")
+}
+```
+
+> Remember replace $VERSION with the version you want to use, and sync your project after making these changes.
 
 #### Permissions
 
