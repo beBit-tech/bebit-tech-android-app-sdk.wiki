@@ -448,6 +448,10 @@ public class MainActivity extends AppCompatActivity {
 <img width="891" alt="截圖 2024-01-23 下午2 57 37" src="https://github.com/beBit-tech/app-popup-android-sdk/assets/32828379/9c006b44-7979-491e-8af3-19af7156e093">
 
 ## Custom Event
+
+Please ensure the custom event predefined in OmniSegment as per the guidelines on [Custom Event documentation](https://github.com/omnitag/omnitag/wiki/%E8%87%AA%E5%AE%9A%E7%BE%A9%E4%BA%8B%E4%BB%B6-Custom-Event)
+
+
 ### Syntax and Usage
 
 ```java
