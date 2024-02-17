@@ -9,7 +9,11 @@ Each Event contains appId, appVersion, appName, deviceId, with the following def
 | appName    | App Name                   |
 | deviceId   | AAID (or "${SSAID}-SSAID") |
 
-You can set these values by yourself:
+you have the option to override the default values for bundleId, bundleVersion, appName, and deviceId. By default, these are set as follows:
+
+> [!NOTE]
+> It's important to override these values only once. After setting them, all subsequent events will utilize the provided information.
+
 
 ```java
 OmniSegment.setAppId("AppId");
@@ -18,7 +22,14 @@ OmniSegment.setAppName("AppName");
 OmniSegment.setDeviceId("deviceId");
 ```
 
-> Note: Setting these values will override the default values.
+> [!NOTE]
+> Manually setting these values will override the SDK's default configuration. 
+
+> [!IMPORTANT]
+> In our system, deviceId is referred to as cid. Before a user logs in, cid is used to ensure that all events triggered by the user are recorded in our system. This is particularly useful for maintaining user event tracking continuity prior to authentication.
+
+
+
 
 ### Track event
 
