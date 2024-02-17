@@ -31,10 +31,10 @@ You need to provide the user's Firebase Cloud Messaging Token to the sdk, so tha
 OmniSegment.setFCMToken("fcmToken")
 ```
 
-<!-- ## Enable debug logs
+## Enable debug logs
 
 To enable debug logs, add the following code to your application delegate (or scene delegate):
 
 ```swift
 OmniSegment.enableDebugLogs()
-``` -->
+```
