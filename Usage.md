@@ -85,7 +85,7 @@ public class ProfileActivity extends AppCompatActivity {
         webSettings.setCacheMode(WebSettings.LOAD_DEFAULT); // Use default cache mode
 
         webView.loadUrl("https://ray-li-store.myshopify.com");
-        OmniSegment.addOmniSegmentJavascriptInterface(webView);
+        OmniSegment.addOmniSegmentJavascriptInterface(webView); 
 
     }
 }
