@@ -51,4 +51,47 @@ To enable debug logs, add the following code to your application delegate (or sc
 OmniSegment.enableDebugLogs()
 ```
 
+## Integrating OmniSegment SDK with WebView Pages in Android
+
+Add the addOmniSegmentJavascriptInterface to the WKWebViewConfiguration. This ensures that events within webview pages are tracked by the SDK.
+
+```java
+package com.bebit.xxxx.Activity;
+
+import android.os.Bundle;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import com.bebittech.omnisegment.OmniSegment;
+
+
+public class ProfileActivity extends AppCompatActivity {
+
+    private WebView webView;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_profile);
+
+        webView = findViewById(R.id.webview);
+        webView.setWebViewClient(new WebViewClient());
+
+        WebSettings webSettings = webView.getSettings();
+        webSettings.setJavaScriptEnabled(true); // Enable JavaScript
+        webSettings.setDomStorageEnabled(true); // Enable DOM storage API
+        webSettings.setLoadWithOverviewMode(true); // Loads the WebView completely zoomed out
+        webSettings.setUseWideViewPort(true); // Enables wide viewport
+        webSettings.setCacheMode(WebSettings.LOAD_DEFAULT); // Use default cache mode
+
+        webView.loadUrl("https://ray-li-store.myshopify.com");
+        OmniSegment.addOmniSegmentJavascriptInterface(webView);
+
+    }
+}
+
+``` 
+`OmniSegment.addOmniSegmentJavascriptInterface` method to add the necessary JavaScript interface to your WebView. This interface allows the OmniSegment SDK to track events within the WebView content.
+
+
 
