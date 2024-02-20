@@ -91,7 +91,7 @@ public class ProfileActivity extends AppCompatActivity {
 }
 
 ``` 
-`OmniSegment.addOmniSegmentJavascriptInterface` method to add the necessary JavaScript interface to your WebView. This interface allows the OmniSegment SDK to track events within the WebView content.
+OmniSegment.addOmniSegmentJavascriptInterface method to add the necessary JavaScript interface to your WebView. This interface allows the OmniSegment SDK to track events within the WebView content.
 
 
 
