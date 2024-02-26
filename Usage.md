@@ -13,6 +13,18 @@ When the user logs out:
 OmniSegment.logout()
 ```
 
+If the user has logged-in and you need to set the uid without login event
+
+```java
+OmniSegment.setUid("uid")
+```
+
+If you want to reset uid without logout event
+
+```java
+OmniSegment.clearUid()
+```
+
 ## Set Current Page
 
 To ensure the OmniSegment SDK properly manages pop-up displays, it's essential to update the current page context. Each time a user navigates to a new page within your app, invoke the following method with a predefined page_key:
