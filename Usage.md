@@ -38,6 +38,19 @@ This page_key serves as an identifier for the SDK to make decisions about displa
 > [!IMPORTANT]
 > The implementation of this function is crucial for the app's pop-up triggering mechanism. Ensure that setCurrentPage is called every time a user enters a new page to maintain accurate and effective pop-up management.
 
+## Set Uid / Clear Uid
+
+```java
+OmniSegment.setUid("uid")
+OmniSegment.clearUid()
+```
+
+## Set webViewLocation / reset
+
+```java
+OmniSegment.setWebViewLocation("location")
+OmniSegment.resetWebViewLocation()
+```
 
 ## Set Firebase Cloud Messaging Token
 
