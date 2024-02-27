@@ -25,6 +25,13 @@ If you want to reset uid without logout event
 OmniSegment.clearUid()
 ```
 
+## Set webViewLocation / reset
+
+```java
+OmniSegment.setWebViewLocation("location")
+OmniSegment.resetWebViewLocation()
+```
+
 ## Set Current Page
 
 To ensure the OmniSegment SDK properly manages pop-up displays, it's essential to update the current page context. Each time a user navigates to a new page within your app, invoke the following method with a predefined page_key:
@@ -37,20 +44,6 @@ This page_key serves as an identifier for the SDK to make decisions about displa
 
 > [!IMPORTANT]
 > The implementation of this function is crucial for the app's pop-up triggering mechanism. Ensure that setCurrentPage is called every time a user enters a new page to maintain accurate and effective pop-up management.
-
-## Set Uid / Clear Uid
-
-```java
-OmniSegment.setUid("uid")
-OmniSegment.clearUid()
-```
-
-## Set webViewLocation / reset
-
-```java
-OmniSegment.setWebViewLocation("location")
-OmniSegment.resetWebViewLocation()
-```
 
 ## Set Firebase Cloud Messaging Token
 
