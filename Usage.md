@@ -25,6 +25,11 @@ If you want to reset uid without logout event
 OmniSegment.clearUid()
 ```
 
+## Set device id (cid)
+```java
+OmniSegment.setDeviceId(id: "id")
+```
+
 ## Set webViewLocation / reset
 
 ```java
