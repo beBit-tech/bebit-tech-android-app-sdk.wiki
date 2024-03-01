@@ -47,7 +47,7 @@ OmniSegment.resetWebViewLocation()
 To set a popup redirect callback, follow:
 
 ```java
-OmniSegmentSDK.setPopupRedirectCallback(redirectCallback)
+OmniSegment.setPopupRedirectCallback(redirectCallback)
 ```
 
 ## Set Current Page
