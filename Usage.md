@@ -30,11 +30,24 @@ OmniSegment.clearUid()
 OmniSegment.setDeviceId(id: "id")
 ```
 
-## Set webViewLocation / reset
+## Managing WebView Document Location
+
+To customize the document location reported in WebView events, use the setWebViewLocation method provided by OmniSegment SDK. This allows for overriding the default document location with a specified string.
 
 ```java
 OmniSegment.setWebViewLocation("location")
+```
+After setting a custom document location, you may wish to revert to using the default document location in WebView events. Achieve this by invoking the resetWebViewLocation method.
+
+```java
 OmniSegment.resetWebViewLocation()
+```
+
+## Setting Up Popup Redirect Callbacks
+To set a popup redirect callback, follow:
+
+```java
+OmniSegmentSDK.setPopupRedirectCallback(redirectCallback)
 ```
 
 ## Set Current Page
