@@ -3,6 +3,14 @@
 - Import OmniSegment SDK in your project.
 - Ensure that the OmniSegment is properly initialized and configured.
 
+## App Open
+### Syntax and Usage
+
+```java
+OmniSegment.trackEvent(OSGEvent.appOpen());
+```
+
+
 ## Complete Registration
 ### Syntax and Usage
 
