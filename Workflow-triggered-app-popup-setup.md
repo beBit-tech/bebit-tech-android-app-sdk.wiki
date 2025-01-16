@@ -15,13 +15,18 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
 
   @Override
   public void onMessageReceived(RemoteMessage remoteMessage) {
+        // Get the data payload
+        Map<String, String> data = remoteMessage.getData();
 
-    // check if this message should be displayed
-    boolean shouldDisplay = OmniSegment.handleNotification(remoteMessage.getData());
-    if (!shouldDisplay) {
-    // if not just return this
-      return;
-    }
+        // Check if the data contains the "omnisegment_data" key
+        if (data.containsKey("omnisegment_data")) {
+            // Use OmniSegment to determine if the notification should be displayed
+            boolean shouldDisplay = OmniSegment.handleNotification(data);
+            if (!shouldDisplay) {
+                // If OmniSegment decides not to display, return early
+                return;
+            }
+        }
 
     // ... rest of your implementation of displaying message
 
