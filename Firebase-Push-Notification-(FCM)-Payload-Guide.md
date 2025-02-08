@@ -33,17 +33,54 @@ dependencies {
 
 2. Modify MyFirebaseMessagingService.java to Handle Images
 ```java
+package com.bebit.testApp;
+
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.Intent;
+import android.app.PendingIntent;
 import android.graphics.Bitmap;
 import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.os.Build;
+import android.util.Log;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
+
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.transition.Transition;
-```
+import com.google.firebase.messaging.FirebaseMessagingService;
+import com.google.firebase.messaging.RemoteMessage;
 
-```java
-private void handleNotification(String title, String body, String destinationUrl, String response, String image_url) {
+import java.util.Map;
+
+public class MyFirebaseMessagingService extends FirebaseMessagingService {
+
+  private static final String TAG = "MyFirebaseMsgService";
+
+  @Override
+  public void onMessageReceived(RemoteMessage remoteMessage) {
+    Log.d(TAG, "From: " + remoteMessage.getFrom());
+
+    String title = remoteMessage.getNotification() != null ? remoteMessage.getNotification().getTitle()
+        : remoteMessage.getData().get("title");
+    String body = remoteMessage.getNotification() != null ? remoteMessage.getNotification().getBody()
+        : remoteMessage.getData().get("body");
+    String imageUrl = remoteMessage.getData().get("image_url");
+
+    showNotification(title, body, remoteMessage.getData(), imageUrl);
+  }
+
+  @Override
+  public void onNewToken(String token) {
+    Log.d(TAG, "Refreshed token: " + token);
+  }
+
+private void showNotification(String title, String body, Map<String, String> data, String imageUrl) {
     String channelId = "default";
     Intent intent = new Intent(this, MainActivity.class);
     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -66,10 +103,10 @@ private void handleNotification(String title, String body, String destinationUrl
             .setContentIntent(pendingIntent)
             .setAutoCancel(true);
 
-    if (image_url != null && !image_url.isEmpty()) {
+    if (imageUrl != null && !imageUrl.isEmpty()) {
         Glide.with(this)
                 .asBitmap()
-                .load(image_url)
+                .load(imageUrl)
                 .into(new CustomTarget<Bitmap>() {
                     @Override
                     public void onResourceReady(@NonNull Bitmap resource, Transition<? super Bitmap> transition) {
@@ -77,6 +114,7 @@ private void handleNotification(String title, String body, String destinationUrl
                         builder.setStyle(new NotificationCompat.BigPictureStyle().bigPicture(resource));
                         NotificationManagerCompat.from(MyFirebaseMessagingService.this).notify(0, builder.build());
                     }
+
                     @Override
                     public void onLoadCleared(@Nullable Drawable placeholder) {}
                 });
