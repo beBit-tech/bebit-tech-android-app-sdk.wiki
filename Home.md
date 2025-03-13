@@ -1,5 +1,5 @@
-### [Installation](https://github.com/beBit-tech/bebit-tech-android-app-sdk/wiki/Installation)
-### [Recommend Products](https://github.com/beBit-tech/bebit-tech-android-app-sdk/wiki/Recommend-Products)
-### [Send Action (Event) Examples](https://github.com/beBit-tech/bebit-tech-android-app-sdk/wiki/Send-Action-(Event)-Examples)
-### [Track events](https://github.com/beBit-tech/bebit-tech-android-app-sdk/wiki/Track-events)
-### [Usage](https://github.com/beBit-tech/bebit-tech-android-app-sdk/wiki/Usage)
+##  OmniSegment SDK Integration Guide
+
+> [!IMPORTANT]
+> Android SDK now has a minimum supported version of Android 7, but Android 10 and above (including 10) are required to properly display popups.
+
