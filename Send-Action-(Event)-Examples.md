@@ -101,6 +101,30 @@ private void initRecyclerView() {
 
 <img width="893" alt="截圖 2024-01-23 下午12 08 23" src="https://github.com/beBit-tech/app-popup-android-sdk/assets/32828379/374e7ba0-6164-40d0-9d3c-e03e61cb446f">
 
+#### For pages without products, create a product impression event using an empty OSGProduct list to track page views, ensuring complete user engagement analytics.
+
+### Syntax and Usage
+
+```java
+import com.alphacore.omnisegment.OSGEvent;
+import com.alphacore.omnisegment.OSGProduct;
+import com.alphacore.omnisegment.OmniSegment;
+
+private void initRecyclerView() {
+   // Create an empty list of OSGProduct objects
+   List<OSGProduct> osgProducts = new ArrayList<>();
+
+   // Create a product impression event with the empty product list
+   OSGEvent event = OSGEvent.productImpression(osgProducts);
+   event.locationTitle = "ポケットモンスター";
+   event.location = "app://productList";
+   OmniSegment.trackEvent(event);
+}
+```
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+<img width="893" alt="298802637-374e7ba0-6164-40d0-9d3c-e03e61cb446f (1)" src="https://github.com/user-attachments/assets/0b70a442-7b5c-452d-a2b4-5198e06ff16b" />
+
 ## Product Clicks
 ### Syntax and Usage
 
