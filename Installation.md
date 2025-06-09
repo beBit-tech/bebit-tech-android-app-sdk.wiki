@@ -16,6 +16,11 @@ allprojects {
 }
 
 dependencies {
+    // Other dependencies
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'com.google.android.gms:play-services-ads-identifier:18.0.1'
+    implementation 'androidx.lifecycle:lifecycle-runtime:2.7.0'
     implementation 'com.github.beBit-tech:bebit-tech-android-app-sdk:$VERSION@aar'
 }
 ```
