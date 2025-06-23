@@ -13,6 +13,6 @@
 
 ```java
 OSGEvent event = OSGEvent.productImpression([]);
-event.locationTitle = "https://example.com/?utm_source=omnisegment&utm_medium=line&utm_campaign=test&omniclid=1234";
+event.location = "https://example.com/?utm_source=omnisegment&utm_medium=line&utm_campaign=test&omniclid=1234";
 OmniSegment.trackEvent(event);
 ```
