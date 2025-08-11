@@ -57,6 +57,7 @@ OSGEvent customEvent = OSGEvent.custom("action", "value");
 | Product Impression    | productImpression([`List<OSGProduct>`](#osgproduct-properties) products)                                   |||
 | Product Click         | productClicked([`List<OSGProduct>`](#osgproduct-properties) products)                                      |||
 | Add to Cart           | addToCart([`List<OSGProduct>`](#osgproduct-properties) products)                                           |||
+| Add to Wishlist       | addToWishlist([`List<OSGProduct>`](#osgproduct-properties) products)                                       |||
 | Remove from Cart      | removeFromCart([`List<OSGProduct>`](#osgproduct-properties) products)                                      |||
 | Checkout              | checkout([`List<OSGProduct>`](#osgproduct-properties) products)                                            |||
 | Purchase              | purchase(`String` transactionId, `Integer` revenue, [`List<OSGProduct>`](#osgproduct-properties) products) |||
