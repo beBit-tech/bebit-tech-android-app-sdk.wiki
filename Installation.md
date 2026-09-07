@@ -21,6 +21,10 @@ dependencies {
     implementation 'com.google.android.material:material:1.11.0'
     implementation 'com.google.android.gms:play-services-ads-identifier:18.0.1'
     implementation 'androidx.lifecycle:lifecycle-runtime:2.7.0'
+
+    // After 1.0.7 SDK version
+    implementation 'androidx.webkit:webkit:1.16.0'
+    implementation 'androidx.lifecycle:lifecycle-process:2.7.0'
     implementation 'com.github.beBit-tech:bebit-tech-android-app-sdk:$VERSION@aar'
 }
 ```
