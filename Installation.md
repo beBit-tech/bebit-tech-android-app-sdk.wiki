@@ -25,6 +25,7 @@ dependencies {
     // After 1.0.7 SDK version
     implementation 'androidx.webkit:webkit:1.16.0'
     implementation 'androidx.lifecycle:lifecycle-process:2.7.0'
+
     implementation 'com.github.beBit-tech:bebit-tech-android-app-sdk:$VERSION@aar'
 }
 ```
