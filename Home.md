@@ -124,7 +124,7 @@ If your app includes a WebView and you need to track events within it:
 
 ### 6. [App Banner Integration](https://github.com/beBit-tech/bebit-tech-android-app-sdk/wiki/App-Banner)
 
-- **When:** When the host application needs to request and render a native App Banner placement.
+- **When:** When the host application needs to request and render a native App Banner.
 - **Purpose:** Requests eligible data-only content. The host application owns rendering and reports the actual display, click, and close lifecycle through the returned delivery object.
 
 
