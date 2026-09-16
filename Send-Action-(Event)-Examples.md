@@ -16,58 +16,48 @@ OmniSegment.trackEvent(OSGEvent.appOpen());
 
 - Tracking with Email:
 ```java
-import com.alphacore.omnisegment.OmniSegment;
-import com.alphacore.omnisegment.OSGEvent;
+import com.bebittech.omnisegment.OmniSegment;
+import com.bebittech.omnisegment.OSGEvent;
 
 registerButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                registerButton.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        String location = "app://registerActivity";
-                        String locationTitle = "註冊";
-                        Map<String, Object> label = new HashMap<>();
-                        label.put("email", email);
+    @Override
+    public void onClick(View v) {
+        String location = "app://registerActivity";
+        String locationTitle = "註冊";
+        Map<String, Object> label = new HashMap<>();
+        label.put("email", email);
 
-                        OSGEvent event = OSGEvent.completeRegistration(label);
-                        event.locationTitle = locationTitle;
-                        event.location = location;
+        OSGEvent event = OSGEvent.completeRegistration(label);
+        event.locationTitle = locationTitle;
+        event.location = location;
 
-                        OmniSegment.trackEvent(event);
-                    }
-                });
-            }
-        });
+        OmniSegment.trackEvent(event);
+    }
+});
 ```
 - Tracking with Registration Type:
 ```java
-import com.alphacore.omnisegment.OmniSegment;
-import com.alphacore.omnisegment.OSGEvent;
+import com.bebittech.omnisegment.OmniSegment;
+import com.bebittech.omnisegment.OSGEvent;
 
 registerButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                registerButton.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        String location = "app://registerActivity";
-                        String locationTitle = "註冊";
-                        Map<String, Object> label = new HashMap<>();
-                        label.put("regType", regType);
+    @Override
+    public void onClick(View v) {
+        String location = "app://registerActivity";
+        String locationTitle = "註冊";
+        Map<String, Object> label = new HashMap<>();
+        label.put("regType", regType);
 
-                        OSGEvent event = OSGEvent.completeRegistration(label);
-                        event.locationTitle = locationTitle;
-                        event.location = location;
+        OSGEvent event = OSGEvent.completeRegistration(label);
+        event.locationTitle = locationTitle;
+        event.location = location;
 
-                        OmniSegment.trackEvent(event);
-                    }
-                });
-            }
-        });
+        OmniSegment.trackEvent(event);
+    }
+});
 ```
 ### Explanation
-- The label dictionary can include various keys like `email` or `regeType`. These keys can be customized based on the data you want to track.
+- The label dictionary can include various keys like `email` or `regType`. These keys can be customized based on the data you want to track.
 ### Browsing history
 - You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
 
@@ -77,9 +67,9 @@ registerButton.setOnClickListener(new View.OnClickListener() {
 ### Syntax and Usage
 
 ```java
-import com.alphacore.omnisegment.OSGEvent;
-import com.alphacore.omnisegment.OSGProduct;
-import com.alphacore.omnisegment.OmniSegment;
+import com.bebittech.omnisegment.OSGEvent;
+import com.bebittech.omnisegment.OSGProduct;
+import com.bebittech.omnisegment.OmniSegment;
 
 private void initRecyclerView() {
    List<OSGProduct> osgProducts = new ArrayList<>();
@@ -106,9 +96,9 @@ private void initRecyclerView() {
 ### Syntax and Usage
 
 ```java
-import com.alphacore.omnisegment.OSGEvent;
-import com.alphacore.omnisegment.OSGProduct;
-import com.alphacore.omnisegment.OmniSegment;
+import com.bebittech.omnisegment.OSGEvent;
+import com.bebittech.omnisegment.OSGProduct;
+import com.bebittech.omnisegment.OmniSegment;
 
 private void initRecyclerView() {
    // Create an empty list of OSGProduct objects
@@ -129,9 +119,9 @@ private void initRecyclerView() {
 ### Syntax and Usage
 
 ```java
-import com.alphacore.omnisegment.OSGEvent;
-import com.alphacore.omnisegment.OSGProduct;
-import com.alphacore.omnisegment.OmniSegment;
+import com.bebittech.omnisegment.OSGEvent;
+import com.bebittech.omnisegment.OSGProduct;
+import com.bebittech.omnisegment.OmniSegment;
 
 private void initRecyclerView() {
   adapterPupolar.setOnItemClickListener(item -> {
@@ -155,11 +145,11 @@ private void initRecyclerView() {
 ## Product detail Impressions
 ### Syntax and Usage
 ```java
-import com.alphacore.omnisegment.OSGEvent;
-import com.alphacore.omnisegment.OSGProduct;
-import com.alphacore.omnisegment.OSGRecommendProduct;
-import com.alphacore.omnisegment.OSGRecommendRequest;
-import com.alphacore.omnisegment.OmniSegment;
+import com.bebittech.omnisegment.OSGEvent;
+import com.bebittech.omnisegment.OSGProduct;
+import com.bebittech.omnisegment.OSGRecommendProduct;
+import com.bebittech.omnisegment.OSGRecommendRequest;
+import com.bebittech.omnisegment.OmniSegment;
 
 public class DetailActivity extends AppCompatActivity implements OSGRecommendRequest.Callback {
 
@@ -177,7 +167,7 @@ public class DetailActivity extends AppCompatActivity implements OSGRecommendReq
 @Override
     protected void onResume() {
         super.onResume();
-        OmniSegment.setCurrentPage(this, "Detail");
+        OmniSegment.setCurrentPage("Detail");
 
         if (object != null) {
 
@@ -202,11 +192,11 @@ public class DetailActivity extends AppCompatActivity implements OSGRecommendReq
 ### Syntax and Usage
 
 ```java
-import com.alphacore.omnisegment.OSGEvent;
-import com.alphacore.omnisegment.OSGProduct;
-import com.alphacore.omnisegment.OSGRecommendProduct;
-import com.alphacore.omnisegment.OSGRecommendRequest;
-import com.alphacore.omnisegment.OmniSegment;
+import com.bebittech.omnisegment.OSGEvent;
+import com.bebittech.omnisegment.OSGProduct;
+import com.bebittech.omnisegment.OSGRecommendProduct;
+import com.bebittech.omnisegment.OSGRecommendRequest;
+import com.bebittech.omnisegment.OmniSegment;
 
 public class DetailActivity extends AppCompatActivity implements OSGRecommendRequest.Callback {
 
@@ -249,9 +239,9 @@ public class DetailActivity extends AppCompatActivity implements OSGRecommendReq
 ### Syntax and Usage
 
 ```java
-import com.alphacore.omnisegment.OSGEvent;
-import com.alphacore.omnisegment.OSGProduct;
-import com.alphacore.omnisegment.OmniSegment;
+import com.bebittech.omnisegment.OSGEvent;
+import com.bebittech.omnisegment.OSGProduct;
+import com.bebittech.omnisegment.OmniSegment;
 
 public class ManagmentCart {
       public void minusNumberItem(ArrayList<PopularDomain> listItem,int position,ChangeNumberItemsListener changeNumberItemsListener){
@@ -285,15 +275,15 @@ public class ManagmentCart {
 ### Syntax and Usage
 
 ```java
-import com.alphacore.omnisegment.OSGEvent;
-import com.alphacore.omnisegment.OSGProduct;
-import com.alphacore.omnisegment.OmniSegment;
+import com.bebittech.omnisegment.OSGEvent;
+import com.bebittech.omnisegment.OSGProduct;
+import com.bebittech.omnisegment.OmniSegment;
 
 public class CartActivity extends AppCompatActivity {
   @Override
     protected void onResume() {
         super.onResume();
-        OmniSegment.setCurrentPage(this, "cart");
+        OmniSegment.setCurrentPage("cart");
 
         List<OSGProduct> productsInCart = getProductsInCart();
         OSGEvent checkoutEvent = OSGEvent.checkout(productsInCart);
@@ -321,9 +311,9 @@ public class CartActivity extends AppCompatActivity {
 ## Purchases
 ### Syntax and Usage
 ```java
-import com.alphacore.omnisegment.OSGEvent;
-import com.alphacore.omnisegment.OSGProduct;
-import com.alphacore.omnisegment.OmniSegment;
+import com.bebittech.omnisegment.OSGEvent;
+import com.bebittech.omnisegment.OSGProduct;
+import com.bebittech.omnisegment.OmniSegment;
 
 public class CartActivity extends AppCompatActivity {
   @Override
@@ -379,9 +369,9 @@ public class CartActivity extends AppCompatActivity {
 ### Syntax and Usage
 
 ```java
-import com.alphacore.omnisegment.OSGEvent;
-import com.alphacore.omnisegment.OSGProduct;
-import com.alphacore.omnisegment.OmniSegment;
+import com.bebittech.omnisegment.OSGEvent;
+import com.bebittech.omnisegment.OSGProduct;
+import com.bebittech.omnisegment.OmniSegment;
 
 public class CartActivity extends AppCompatActivity {
   @Override
@@ -417,13 +407,13 @@ public class CartActivity extends AppCompatActivity {
         double total = Math.round((managmentCart.getTotalFee() + tax + delivery) * 100) / 100;
         Double revenue = total;
 
-        OSGEvent purchaseEvent = OSGEvent.purchase(transactionId, revenue.intValue(), productsInCart);
-        purchaseEvent.location = "app://cart";
-        purchaseEvent.locationTitle = "Cart Page";
-        purchaseEvent.transactionShipping = String.valueOf(delivery);
-        purchaseEvent.transactionTax = String.valueOf(tax);
+        OSGEvent refundEvent = OSGEvent.refund(transactionId, revenue.intValue(), productsInCart);
+        refundEvent.location = "app://cart";
+        refundEvent.locationTitle = "Cart Page";
+        refundEvent.transactionShipping = String.valueOf(delivery);
+        refundEvent.transactionTax = String.valueOf(tax);
 
-        OmniSegment.trackEvent(purchaseEvent);
+        OmniSegment.trackEvent(refundEvent);
     }
 }
 ```
@@ -436,9 +426,9 @@ public class CartActivity extends AppCompatActivity {
 ### Syntax and Usage
 
 ```java
-import com.alphacore.omnisegment.OSGEvent;
-import com.alphacore.omnisegment.OSGProduct;
-import com.alphacore.omnisegment.OmniSegment;
+import com.bebittech.omnisegment.OSGEvent;
+import com.bebittech.omnisegment.OSGProduct;
+import com.bebittech.omnisegment.OmniSegment;
 
 public class MainActivity extends AppCompatActivity {
   @Override
@@ -487,9 +477,9 @@ Please ensure the custom event predefined in OmniSegment as per the guidelines o
 ### Syntax and Usage
 
 ```java
-import com.alphacore.omnisegment.OSGEvent;
-import com.alphacore.omnisegment.OSGProduct;
-import com.alphacore.omnisegment.OmniSegment;
+import com.bebittech.omnisegment.OSGEvent;
+import com.bebittech.omnisegment.OSGProduct;
+import com.bebittech.omnisegment.OmniSegment;
 
 public class DetailActivity extends AppCompatActivity implements OSGRecommendRequest.Callback {
   @Override
@@ -532,9 +522,9 @@ public class DetailActivity extends AppCompatActivity implements OSGRecommendReq
 ### Syntax and Usage
 
 ```java
-import com.alphacore.omnisegment.OSGEvent;
-import com.alphacore.omnisegment.OSGProduct;
-import com.alphacore.omnisegment.OmniSegment;
+import com.bebittech.omnisegment.OSGEvent;
+import com.bebittech.omnisegment.OSGProduct;
+import com.bebittech.omnisegment.OmniSegment;
 
 public class DetailActivity extends AppCompatActivity implements OSGRecommendRequest.Callback {
   @Override

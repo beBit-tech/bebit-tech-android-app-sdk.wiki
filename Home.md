@@ -122,7 +122,13 @@ If your app includes a WebView and you need to track events within it:
   ```
 
 
-### 6. [Event Tracking](https://github.com/beBit-tech/bebit-tech-android-app-sdk/wiki/Track-events#track-event)
+### 6. [App Banner Integration](https://github.com/beBit-tech/bebit-tech-android-app-sdk/wiki/App-Banner)
+
+- **When:** When the host application needs to request and render a native App Banner placement.
+- **Purpose:** Requests eligible data-only content. The host application owns rendering and reports the actual display, click, and close lifecycle through the returned delivery object.
+
+
+### 7. [Event Tracking](https://github.com/beBit-tech/bebit-tech-android-app-sdk/wiki/Track-events#track-event)
 
 - **When:** After all the above configurations are completed  
 - **Purpose:** To send tracked events (using built-in or custom events) to the OmniSegment server.
@@ -179,10 +185,15 @@ sequenceDiagram
     Web->>SDK: setWebViewLocation("custom_location")
     Web->>SDK: resetWebViewLocation() 
     
-    %% Step 6: Event Tracking
+    %% Step 6: App Banner (if applicable)
+    Dev->>SDK: requestBannerContent(pageKey, bannerKey)
+    SDK-->>Dev: CONTENT / NO_CONTENT / FAILED
+    Dev->>SDK: reportDisplayed / reportClicked / reportClosed
+
+    %% Step 7: Event Tracking
     Dev->>SDK: trackEvent(OSGEvent.search(...))
     
-    %% Step 7: Handle Push Notifications
+    %% Step 8: Handle Push Notifications
     Note over Dev,SDK: When push notification received
     Dev->>SDK: handleNotification(remoteMessage.getData())
 ```
