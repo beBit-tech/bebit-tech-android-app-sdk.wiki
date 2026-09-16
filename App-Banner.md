@@ -132,13 +132,7 @@ private void stopLoadingBanner() {
 
 ## Content returned to the application
 
-App Banner obtains the selected banner from `/ma_cms/get-web-popup/`, but the SDK does not return the complete API response. `delivery.contentJSON` contains only this value:
-
-```text
-response.PAYLOAD.data.options.content
-```
-
-For example, when `/get-web-popup/` returns a `WebBannerEmbed` whose `options.content` is a card, `contentJSON` has the following shape:
+`delivery.contentJSON` is a JSON string that describes the selected banner. For card content, it has the following shape:
 
 ```json
 {
@@ -237,7 +231,7 @@ Video source:
 }
 ```
 
-The current [Android test app parser](https://github.com/beBit-tech/test-android-app/blob/main/app/src/main/java/com/bebit/testApp/Domain/BannerContent.java) selects the first `image_src` entry with a non-blank URL, then falls back to `visual_src`. It treats `type: "video"` case-insensitively as video and renders other or missing types as images. Its [banner screen](https://github.com/beBit-tech/test-android-app/blob/main/app/src/main/java/com/bebit/testApp/Activity/BannerTestActivity.java) demonstrates image loading, muted looping video playback, playback-error handling, and stopping the video when the screen is destroyed.
+The [Android test app parser](https://github.com/beBit-tech/test-android-app/blob/main/app/src/main/java/com/bebit/testApp/Domain/BannerContent.java) and [banner screen](https://github.com/beBit-tech/test-android-app/blob/main/app/src/main/java/com/bebit/testApp/Activity/BannerTestActivity.java) provide a complete reference implementation.
 
 Applications may use a different UI implementation, but should follow these data-handling rules:
 
@@ -246,8 +240,6 @@ Applications may use a different UI implementation, but should follow these data
 - Handle image-load and video-playback failures without failing the rest of the banner.
 - Stop and release video playback when the banner or screen is removed.
 - Call `reportDisplayed()` only after the rendered banner is actually visible, not merely after starting an asynchronous media load.
-
-The following `/get-web-popup/` fields are used internally and are not part of `contentJSON`: `name`, `pageId`, `frequency`, `need_login`, `behaviorRecords`, `clientPlatformVariable`, `routers`, `template_uid`, and other values outside `options.content`.
 
 ```kotlin
 import org.json.JSONObject
@@ -283,8 +275,8 @@ These methods are idempotent for each delivery. `reportClicked()` and `reportClo
 | `NOT_INITIALIZED` | `OmniSegment.initialize(...)` has not completed. |
 | `NETWORK` | The content request failed because of a network error. |
 | `TIMED_OUT` | The request did not complete within 30 seconds. |
-| `INVALID_CONTENT` | The selected content or tracking payload is malformed. |
-| `INTERNAL` | The SDK or JavaScript bridge encountered an unexpected failure. |
+| `INVALID_CONTENT` | The banner content could not be processed. |
+| `INTERNAL` | The SDK encountered an unexpected failure. |
 
 ## Lifecycle rules
 
