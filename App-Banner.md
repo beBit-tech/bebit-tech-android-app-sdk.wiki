@@ -195,8 +195,9 @@ For example, when `/get-web-popup/` returns a `WebBannerEmbed` whose `options.co
 | Path | Meaning |
 | --- | --- |
 | `type` | Content type. The current card content uses `card`. |
-| `card.image` | Image enablement and ratio settings. |
-| `card.image_src` | Image asset data when configured; otherwise it may be `null`. |
+| `card.image` | Media enablement and ratio settings. When `enabled` is `false`, do not render an image or video. |
+| `card.image_src` | Preferred media-source array when configured; otherwise it may be `null`. A source can represent an image or video. |
+| `card.visual_src` | Compatibility media-source array. The test app uses it as a fallback when `image_src` has no valid URL. |
 | `card.title` | Optional title content and text style. Check `enabled` before rendering. |
 | `card.description` | Optional description content and text style. Check `enabled` before rendering. |
 | `card.ctaButton` | Optional CTA content and style. Check `enabled` before rendering. |
@@ -205,6 +206,46 @@ For example, when `/get-web-popup/` returns a `WebBannerEmbed` whose `options.co
 | `card.redirectUrl` | External URL or application-defined internal destination handled by the host application. |
 
 Fields can be omitted when a block is disabled or not configured, and new fields may be added without an SDK release. Parse defensively: check `type`, tolerate missing and unknown fields, and do not require the example above to be byte-for-byte identical.
+
+### Images and videos
+
+Do not assume that a configured media source is always an image. Each entry in `image_src` or `visual_src` can contain a remote `url` and a media `type`.
+
+Image source:
+
+```json
+{
+  "image_src": [
+    {
+      "url": "https://cdn.example.com/banner.jpg",
+      "type": "image"
+    }
+  ]
+}
+```
+
+Video source:
+
+```json
+{
+  "image_src": [
+    {
+      "url": "https://cdn.example.com/banner.mp4",
+      "type": "video"
+    }
+  ]
+}
+```
+
+The current [Android test app parser](https://github.com/beBit-tech/test-android-app/blob/main/app/src/main/java/com/bebit/testApp/Domain/BannerContent.java) selects the first `image_src` entry with a non-blank URL, then falls back to `visual_src`. It treats `type: "video"` case-insensitively as video and renders other or missing types as images. Its [banner screen](https://github.com/beBit-tech/test-android-app/blob/main/app/src/main/java/com/bebit/testApp/Activity/BannerTestActivity.java) demonstrates image loading, muted looping video playback, playback-error handling, and stopping the video when the screen is destroyed.
+
+Applications may use a different UI implementation, but should follow these data-handling rules:
+
+- Hide the media block when `card.image.enabled` is `false` or no valid media URL is available.
+- Use a video-capable player for `type: "video"`; use an image loader for image or unspecified media types.
+- Handle image-load and video-playback failures without failing the rest of the banner.
+- Stop and release video playback when the banner or screen is removed.
+- Call `reportDisplayed()` only after the rendered banner is actually visible, not merely after starting an asynchronous media load.
 
 The following `/get-web-popup/` fields are used internally and are not part of `contentJSON`: `name`, `pageId`, `frequency`, `need_login`, `behaviorRecords`, `clientPlatformVariable`, `routers`, `template_uid`, and other values outside `options.content`.
 
