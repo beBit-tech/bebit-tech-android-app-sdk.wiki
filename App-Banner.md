@@ -1,94 +1,182 @@
 # App Banner Integration
 
-App Banner is a data-only API. The OmniSegment SDK selects eligible content and returns it to the host application. The host application owns parsing, rendering, user interaction, and removal of the native UI.
+App Banner returns the selected banner content as JSON. Your app is responsible for parsing the JSON and rendering the native UI.
 
-## Requirements
+> [!IMPORTANT]
+> App Banner requires OmniSegment Android SDK 1.1.0 or later and Android `minSdk 24` or later.
 
-- OmniSegment Android SDK `1.1.0` or later.
-- Android `minSdk 24` or later.
-- An OmniSegment API key and TID.
-- A `pageKey` and `bannerKey` configured with OmniSegment.
-- An agreed JSON content schema between OmniSegment and the host application.
+## Before you start
 
-The `1.1.0` dependency graph includes `androidx.webkit:webkit:1.16.0`. Kotlin 1.8 consumers may encounter incompatible Kotlin metadata from transitive dependencies; validate the consumer project's dependency resolution before release.
+Make sure that:
 
-Follow the [installation guide](Installation), then initialize the SDK once from `Application.onCreate()`:
+- The SDK is [installed](Installation) and initialized with your API key and TID.
+- You have received the `pageKey` and `bannerKey` configured for the banner.
+- Your app can display the banner's image or video content.
 
-```kotlin
-import android.app.Application
-import com.bebittech.omnisegment.OmniSegment
+`pageKey` identifies the current app screen. `bannerKey` identifies the banner on that screen. Both values must be non-empty and match the values configured in OmniSegment.
 
-class App : Application() {
-    override fun onCreate() {
-        super.onCreate()
-        OmniSegment.initialize(this, "API_KEY", "TID")
-    }
+The SDK does not create a View or insert content into a WebView.
+
+> [!NOTE]
+> SDK 1.1.0 depends on `androidx.webkit:webkit:1.16.0`. If your project uses Kotlin 1.8, verify dependency resolution before release because transitive dependencies may use incompatible Kotlin metadata.
+
+## Banner content
+
+`delivery.contentJSON` contains the selected banner content as a JSON string.
+
+A card banner can look like this:
+
+```json
+{
+  "type": "card",
+  "card": {
+    "image": {
+      "enabled": true
+    },
+    "image_src": [
+      {
+        "url": "https://cdn.example.com/banner.mp4",
+        "type": "video"
+      }
+    ],
+    "title": {
+      "enabled": true,
+      "text": "Banner title"
+    },
+    "description": {
+      "enabled": true,
+      "text": "Banner description"
+    },
+    "ctaButton": {
+      "enabled": true,
+      "text": "Learn more"
+    },
+    "closeButton": {
+      "enabled": true
+    },
+    "redirectUrl": "https://example.com"
+  }
 }
 ```
 
-## Request content
+Use the top-level `type` to select the banner renderer. The media source in `image_src` can be either an image or a video:
 
-`pageKey` identifies the current app screen. `bannerKey` identifies one banner slot on that screen. Both values must be non-empty and must match the values configured in OmniSegment.
+- When the media source `type` is `video`, render its `url` with a video player.
+- Otherwise, render the `url` as an image. Image data may not include a `type`.
+- Do not load the media when `image.enabled` is `false`.
+- Handle media loading failures without blocking the banner's remaining content.
+- Stop and release video playback when the banner or screen is removed.
 
-The callback is asynchronous and runs on the Android main thread. Keep the returned `OSGBannerRequest` while the request is pending, and cancel it when the screen no longer needs the result.
+For each optional block, check `enabled` before rendering it and handle missing or `null` values safely. The available fields may vary with the banner configuration, so the app should ignore fields it does not use.
 
-### Kotlin
+## Request and display a banner
+
+The callback is asynchronous and runs on the Android main thread. Keep the returned request while the screen needs the result. Keep the delivery while the displayed banner can still be clicked or closed.
 
 ```kotlin
+import androidx.appcompat.app.AppCompatActivity
+import com.bebittech.omnisegment.OSGBannerContentDelivery
 import com.bebittech.omnisegment.OSGBannerContentStatus
 import com.bebittech.omnisegment.OSGBannerRequest
 import com.bebittech.omnisegment.OmniSegment
 
-private var bannerRequest: OSGBannerRequest? = null
+class HomeActivity : AppCompatActivity() {
+    private var bannerRequest: OSGBannerRequest? = null
+    private var bannerDelivery: OSGBannerContentDelivery? = null
 
-fun loadBanner() {
-    bannerRequest = OmniSegment.requestBannerContent("home", "top") { result ->
-        bannerRequest = null
+    override fun onStart() {
+        super.onStart()
+        loadBanner()
+    }
 
-        when (result.status) {
-            OSGBannerContentStatus.CONTENT -> {
-                val delivery = result.delivery ?: return@requestBannerContent
-                val contentJSON = delivery.contentJSON
+    private fun loadBanner() {
+        bannerRequest = OmniSegment.requestBannerContent("home", "home_top") { result ->
+            bannerRequest = null
 
-                // Parse contentJSON using the schema agreed with OmniSegment,
-                // then render the banner in the host application.
-                renderBanner(contentJSON)
+            when (result.status) {
+                OSGBannerContentStatus.CONTENT -> {
+                    val delivery = result.delivery ?: return@requestBannerContent
 
-                // Call from the host application's actual UI lifecycle:
-                // delivery.reportDisplayed() after the banner becomes visible.
-                // delivery.reportClicked() from the banner click handler.
-                // delivery.reportClosed() from the banner close handler.
-            }
+                    renderBanner(delivery.contentJSON) {
+                        bannerDelivery = delivery
+                        delivery.reportDisplayed()
+                    }
+                }
 
-            OSGBannerContentStatus.NO_CONTENT -> removeBannerIfPresent()
+                OSGBannerContentStatus.NO_CONTENT -> {
+                    bannerDelivery = null
+                    hideBanner()
+                }
 
-            OSGBannerContentStatus.FAILED -> {
-                handleBannerError(result.error?.code)
+                OSGBannerContentStatus.FAILED -> {
+                    bannerDelivery = null
+                    hideBanner()
+                    handleBannerError(result.error?.code)
+                }
             }
         }
     }
-}
 
-fun stopLoadingBanner() {
-    bannerRequest?.cancel()
-    bannerRequest = null
+    fun onBannerClicked() {
+        bannerDelivery?.reportClicked()
+    }
+
+    fun onBannerClosed() {
+        bannerDelivery?.reportClosed()
+        bannerDelivery = null
+        hideBanner()
+    }
+
+    override fun onStop() {
+        bannerRequest?.cancel()
+        bannerRequest = null
+        super.onStop()
+    }
 }
 ```
 
-Call `stopLoadingBanner()` from the screen's teardown lifecycle, such as `onStop()` or `onDestroyView()`, if a request is still pending. Do not cancel immediately after creating the request.
+`renderBanner`, `hideBanner`, and `handleBannerError` are placeholders for your app's UI code; they are not SDK methods.
 
-### Java
+Call `reportDisplayed()` only after the banner is actually visible. Call `reportClicked()` and `reportClosed()` when those actions occur. Each method is safe to call more than once for the same delivery.
+
+## Result status
+
+| Status | `delivery` | `error` | Recommended handling |
+| --- | --- | --- | --- |
+| `CONTENT` | Present | `null` | Parse `delivery.contentJSON`, render the banner, and report its lifecycle events. |
+| `NO_CONTENT` | `null` | `null` | Hide the banner or leave the area empty. This is not an error. |
+| `FAILED` | `null` | Present | Hide the banner and inspect `result.error?.code`. |
+
+## Error codes
+
+| Code | Meaning |
+| --- | --- |
+| `INVALID_ARGUMENT` | `pageKey` or `bannerKey` is empty or contains only whitespace. |
+| `NOT_INITIALIZED` | `OmniSegment.initialize(...)` has not been called. |
+| `NETWORK` | A network request failed. |
+| `TIMED_OUT` | The request took too long to complete. |
+| `INVALID_CONTENT` | The returned content could not be parsed. |
+| `INTERNAL` | An unexpected error occurred. |
+
+## Cancellation
+
+Call `cancel()` when the screen no longer needs a pending result. A cancelled request does not call its completion handler.
+
+```kotlin
+bannerRequest?.cancel()
+bannerRequest = null
+```
+
+Do not cancel the request immediately after creating it.
+
+## Java request example
 
 ```java
-import com.bebittech.omnisegment.OSGBannerContentDelivery;
-import com.bebittech.omnisegment.OSGBannerContentStatus;
-import com.bebittech.omnisegment.OSGBannerRequest;
-import com.bebittech.omnisegment.OmniSegment;
-
 private OSGBannerRequest bannerRequest;
+private OSGBannerContentDelivery bannerDelivery;
 
 private void loadBanner() {
-    bannerRequest = OmniSegment.requestBannerContent("home", "top", result -> {
+    bannerRequest = OmniSegment.requestBannerContent("home", "home_top", result -> {
         bannerRequest = null;
 
         if (result.getStatus() == OSGBannerContentStatus.CONTENT) {
@@ -97,191 +185,18 @@ private void loadBanner() {
                 return;
             }
 
-            String contentJSON = delivery.getContentJSON();
-            renderBanner(contentJSON);
-
-            // Call from the host application's actual UI lifecycle:
-            // delivery.reportDisplayed() after the banner becomes visible.
-            // delivery.reportClicked() from the banner click handler.
-            // delivery.reportClosed() from the banner close handler.
+            renderBanner(delivery.getContentJSON(), () -> {
+                bannerDelivery = delivery;
+                delivery.reportDisplayed();
+            });
         } else if (result.getStatus() == OSGBannerContentStatus.NO_CONTENT) {
-            removeBannerIfPresent();
+            bannerDelivery = null;
+            hideBanner();
         } else {
+            bannerDelivery = null;
+            hideBanner();
             handleBannerError(result.getError() == null ? null : result.getError().getCode());
         }
     });
 }
-
-private void stopLoadingBanner() {
-    if (bannerRequest != null) {
-        bannerRequest.cancel();
-        bannerRequest = null;
-    }
-}
 ```
-
-`renderBanner`, `removeBannerIfPresent`, and `handleBannerError` are placeholders for host-application code; they are not SDK methods.
-
-## Result contract
-
-| Status | `delivery` | `error` | Meaning |
-| --- | --- | --- | --- |
-| `CONTENT` | Present | `null` | Eligible content was selected. Parse and render `delivery.contentJSON`. |
-| `NO_CONTENT` | `null` | `null` | No eligible content is available. This is not an error. |
-| `FAILED` | `null` | Present | The request failed. Inspect `error.code`. |
-
-## Content returned to the application
-
-`delivery.contentJSON` is a JSON string that describes the selected banner. For card content, it has the following shape:
-
-```json
-{
-  "card": {
-    "image": {
-      "enabled": false,
-      "customRatio": {}
-    },
-    "title": {
-      "text": "Banner title",
-      "enabled": false
-    },
-    "device": "mobile",
-    "ctaButton": {
-      "text": "Learn more",
-      "color": "#10A1B5",
-      "style": "text",
-      "enabled": true,
-      "fontSize": 14,
-      "textAlign": "left"
-    },
-    "image_src": null,
-    "appearance": {
-      "topMargin": 16,
-      "bottomMargin": 16,
-      "backgroundColor": "#f5f9fb",
-      "borderRadiusTopLeft": 12,
-      "borderRadiusTopRight": 12,
-      "borderRadiusBottomLeft": 12,
-      "borderRadiusBottomRight": 12
-    },
-    "closeButton": {
-      "size": 20,
-      "color": "#C8C8C8",
-      "enabled": true
-    },
-    "description": {
-      "text": "Banner description",
-      "color": "#262626",
-      "enabled": true,
-      "fontSize": 14,
-      "textAlign": "left"
-    },
-    "redirectUrl": "https://example.com/landing"
-  },
-  "type": "card"
-}
-```
-
-`redirectUrl` is a plain string. It is not a Markdown link.
-
-### Current card fields
-
-| Path | Meaning |
-| --- | --- |
-| `type` | Content type. The current card content uses `card`. |
-| `card.image` | Media enablement and ratio settings. When `enabled` is `false`, do not render an image or video. |
-| `card.image_src` | Preferred media-source array when configured; otherwise it may be `null`. A source can represent an image or video. |
-| `card.visual_src` | Compatibility media-source array. The test app uses it as a fallback when `image_src` has no valid URL. |
-| `card.title` | Optional title content and text style. Check `enabled` before rendering. |
-| `card.description` | Optional description content and text style. Check `enabled` before rendering. |
-| `card.ctaButton` | Optional CTA content and style. Check `enabled` before rendering. |
-| `card.appearance` | Background, margins, border radii, and other card appearance values. |
-| `card.closeButton` | Close-button visibility and style. Check `enabled` before rendering. |
-| `card.redirectUrl` | External URL or application-defined internal destination handled by the host application. |
-
-Fields can be omitted when a block is disabled or not configured, and new fields may be added without an SDK release. Parse defensively: check `type`, tolerate missing and unknown fields, and do not require the example above to be byte-for-byte identical.
-
-### Images and videos
-
-Do not assume that a configured media source is always an image. Each entry in `image_src` or `visual_src` can contain a remote `url` and a media `type`.
-
-Image source:
-
-```json
-{
-  "image_src": [
-    {
-      "url": "https://cdn.example.com/banner.jpg",
-      "type": "image"
-    }
-  ]
-}
-```
-
-Video source:
-
-```json
-{
-  "image_src": [
-    {
-      "url": "https://cdn.example.com/banner.mp4",
-      "type": "video"
-    }
-  ]
-}
-```
-
-The [Android test app parser](https://github.com/beBit-tech/test-android-app/blob/main/app/src/main/java/com/bebit/testApp/Domain/BannerContent.java) and [banner screen](https://github.com/beBit-tech/test-android-app/blob/main/app/src/main/java/com/bebit/testApp/Activity/BannerTestActivity.java) provide a complete reference implementation.
-
-Applications may use a different UI implementation, but should follow these data-handling rules:
-
-- Hide the media block when `card.image.enabled` is `false` or no valid media URL is available.
-- Use a video-capable player for `type: "video"`; use an image loader for image or unspecified media types.
-- Handle image-load and video-playback failures without failing the rest of the banner.
-- Stop and release video playback when the banner or screen is removed.
-- Call `reportDisplayed()` only after the rendered banner is actually visible, not merely after starting an asynchronous media load.
-
-```kotlin
-import org.json.JSONObject
-
-val content = JSONObject(delivery.contentJSON)
-when (content.optString("type")) {
-    "card" -> {
-        content.optJSONObject("card")?.let { card ->
-            // Render only the enabled blocks that the application supports.
-        }
-    }
-    else -> {
-        // Ignore or log unsupported future content types.
-    }
-}
-```
-
-## Reporting UI lifecycle events
-
-| Method | Call timing |
-| --- | --- |
-| `reportDisplayed()` | After the rendered banner is actually visible to the user. |
-| `reportClicked()` | From the host application's banner click handler. |
-| `reportClosed()` | From the host application's banner close or dismiss handler. |
-
-These methods are idempotent for each delivery. `reportClicked()` and `reportClosed()` also report displayed first if it has not already been reported. Receiving content alone does not report an impression.
-
-## Errors
-
-| Error code | Meaning |
-| --- | --- |
-| `INVALID_ARGUMENT` | `pageKey` or `bannerKey` is missing or blank. |
-| `NOT_INITIALIZED` | `OmniSegment.initialize(...)` has not completed. |
-| `NETWORK` | The content request failed because of a network error. |
-| `TIMED_OUT` | The request did not complete within 30 seconds. |
-| `INVALID_CONTENT` | The banner content could not be processed. |
-| `INTERNAL` | The SDK encountered an unexpected failure. |
-
-## Lifecycle rules
-
-- Each call creates an independent request. Concurrent requests are supported.
-- `cancel()` suppresses the callback only while the request is pending. It is safe to call more than once.
-- Keep the delivery associated with the UI rendered from that delivery.
-- Do not report displayed before rendering succeeds and the banner is visible.
-- Treat `NO_CONTENT` as a normal empty state rather than a retryable error.
