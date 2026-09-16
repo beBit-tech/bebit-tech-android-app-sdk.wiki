@@ -130,7 +130,99 @@ private void stopLoadingBanner() {
 | `NO_CONTENT` | `null` | `null` | No eligible content is available. This is not an error. |
 | `FAILED` | `null` | Present | The request failed. Inspect `error.code`. |
 
-`contentJSON` is the selected template's opaque `options.content` JSON. The SDK validates that it is JSON but does not define or transform its fields. Do not depend on targeting, tracking, campaign, or template metadata being present.
+## Content returned to the application
+
+App Banner obtains the selected banner from `/ma_cms/get-web-popup/`, but the SDK does not return the complete API response. `delivery.contentJSON` contains only this value:
+
+```text
+response.PAYLOAD.data.options.content
+```
+
+For example, when `/get-web-popup/` returns a `WebBannerEmbed` whose `options.content` is a card, `contentJSON` has the following shape:
+
+```json
+{
+  "card": {
+    "image": {
+      "enabled": false,
+      "customRatio": {}
+    },
+    "title": {
+      "text": "Banner title",
+      "enabled": false
+    },
+    "device": "mobile",
+    "ctaButton": {
+      "text": "Learn more",
+      "color": "#10A1B5",
+      "style": "text",
+      "enabled": true,
+      "fontSize": 14,
+      "textAlign": "left"
+    },
+    "image_src": null,
+    "appearance": {
+      "topMargin": 16,
+      "bottomMargin": 16,
+      "backgroundColor": "#f5f9fb",
+      "borderRadiusTopLeft": 12,
+      "borderRadiusTopRight": 12,
+      "borderRadiusBottomLeft": 12,
+      "borderRadiusBottomRight": 12
+    },
+    "closeButton": {
+      "size": 20,
+      "color": "#C8C8C8",
+      "enabled": true
+    },
+    "description": {
+      "text": "Banner description",
+      "color": "#262626",
+      "enabled": true,
+      "fontSize": 14,
+      "textAlign": "left"
+    },
+    "redirectUrl": "https://example.com/landing"
+  },
+  "type": "card"
+}
+```
+
+`redirectUrl` is a plain string. It is not a Markdown link.
+
+### Current card fields
+
+| Path | Meaning |
+| --- | --- |
+| `type` | Content type. The current card content uses `card`. |
+| `card.image` | Image enablement and ratio settings. |
+| `card.image_src` | Image asset data when configured; otherwise it may be `null`. |
+| `card.title` | Optional title content and text style. Check `enabled` before rendering. |
+| `card.description` | Optional description content and text style. Check `enabled` before rendering. |
+| `card.ctaButton` | Optional CTA content and style. Check `enabled` before rendering. |
+| `card.appearance` | Background, margins, border radii, and other card appearance values. |
+| `card.closeButton` | Close-button visibility and style. Check `enabled` before rendering. |
+| `card.redirectUrl` | External URL or application-defined internal destination handled by the host application. |
+
+Fields can be omitted when a block is disabled or not configured, and new fields may be added without an SDK release. Parse defensively: check `type`, tolerate missing and unknown fields, and do not require the example above to be byte-for-byte identical.
+
+The following `/get-web-popup/` fields are used internally and are not part of `contentJSON`: `name`, `pageId`, `frequency`, `need_login`, `behaviorRecords`, `clientPlatformVariable`, `routers`, `template_uid`, and other values outside `options.content`.
+
+```kotlin
+import org.json.JSONObject
+
+val content = JSONObject(delivery.contentJSON)
+when (content.optString("type")) {
+    "card" -> {
+        content.optJSONObject("card")?.let { card ->
+            // Render only the enabled blocks that the application supports.
+        }
+    }
+    else -> {
+        // Ignore or log unsupported future content types.
+    }
+}
+```
 
 ## Reporting UI lifecycle events
 
