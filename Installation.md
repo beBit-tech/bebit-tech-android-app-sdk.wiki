@@ -52,9 +52,16 @@ dependencies {
     implementation("com.google.android.material:material:1.11.0")
     implementation("com.google.android.gms:play-services-ads-identifier:18.0.1")
     implementation("androidx.lifecycle:lifecycle-runtime:2.7.0")
+
+    // After 1.0.7 SDK version
+    implementation("androidx.webkit:webkit:1.16.0")
+    implementation("androidx.lifecycle:lifecycle-process:2.7.0")
+
     implementation("com.github.beBit-tech:bebit-tech-android-app-sdk:$VERSION@aar")
 }
 ```
+
+> From SDK 1.0.7, the SDK needs `androidx.webkit:webkit:1.16.0`. Without it, the app crashes when `OmniSegment.initialize` runs. `androidx.webkit` 1.16.0 depends on `kotlin-stdlib` 2.1, so an app that compiles Kotlin code needs Kotlin Gradle plugin 2.0 or later.
 
 > Remember replace $VERSION with the version you want to use, and sync your project after making these changes.
 
