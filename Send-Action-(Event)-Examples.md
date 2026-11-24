@@ -531,7 +531,7 @@ public class DetailActivity extends AppCompatActivity implements OSGRecommendReq
     }
 
     private void submitCustomEvent() {
-        OSGEvent customEvent = OSGEvent.custom("SubscriptionEmail", "RENEE@bebit-tech.com");
+        OSGEvent customEvent = OSGEvent.custom("SubscriptionEmail", "user@example.com");
         customEvent.location = "app://detailPage";
         customEvent.locationTitle = "Detail Page";
         OmniSegment.trackEvent(customEvent);
