@@ -56,8 +56,34 @@ registerButton.setOnClickListener(new View.OnClickListener() {
     }
 });
 ```
+- Tracking when Email is optional:
+```java
+import com.bebittech.omnisegment.OmniSegment;
+import com.bebittech.omnisegment.OSGEvent;
+
+registerButton.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        String location = "app://registerActivity";
+        String locationTitle = "註冊";
+        Map<String, Object> label = new HashMap<>();
+        if (email != null && !email.isEmpty()) {
+            label.put("email", email);
+        }
+
+        OSGEvent event = OSGEvent.completeRegistration(label);
+        event.locationTitle = locationTitle;
+        event.location = location;
+
+        OmniSegment.trackEvent(event);
+    }
+});
+```
 ### Explanation
-- The label dictionary can include various keys like `email` or `regType`. These keys can be customized based on the data you want to track.
+- Every key in `label` is optional. Include a key only when you have a value for it.
+- OmniSegment writes these keys to the customer profile: `email`, `regType`, `gender`, `birthdayYear`, `city`, `first_name`, `last_name`. `phone` is not accepted; import it with member data.
+- If you have no values, pass an empty `Map`. Do not pass `null`: `OmniSegment.trackEvent` throws `NullPointerException`.
+- Send this event once, when the registration completes.
 ### Browsing history
 - You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
 
