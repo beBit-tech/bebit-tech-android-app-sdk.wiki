@@ -94,6 +94,8 @@ public class CustomApplication extends Application {
 }
 ```
 
+Call `OmniSegment.initialize` immediately after `super.onCreate()`, and before any call to `OmniSegment.trackEvent`, `OmniSegment.login`, or `OmniSegment.logout`. A call to these methods before `OmniSegment.initialize` fails, because the SDK has not created its event storage yet.
+
 You’ll need to update your manifest to use your application:
 
 ```xml
